@@ -73,3 +73,7 @@ http://localhost:5173
 - smarter adaptive training plans
 - improving web site front and backend for better UI/UX
 - mobile application
+
+## Demo
+
+![AroMi AI Agent Demo](aromi-ai.png)
