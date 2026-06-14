@@ -1,32 +1,16 @@
-import sqlite3
+from database import conn, cursor
 
-conn = sqlite3.connect("memory.db", check_same_thread=False)
-cursor = conn.cursor()
-
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS user_memory (
-    id INTEGER PRIMARY KEY,
-    goal TEXT,
-    diet TEXT,
-    weight TEXT,
-    fitness_level TEXT
-)
-""")
-
-conn.commit()
-
-def save_user_memory(goal, diet, weight, fitness_level):
-
+def save_user_memory(user_id, goal, diet, weight, fitness_level, health_conditions="", lifestyle=""):
     cursor.execute("""
-    INSERT INTO user_memory (goal, diet, weight, fitness_level)
-    VALUES (?, ?, ?, ?)
-    """, (goal, diet, weight, fitness_level))
-
+        INSERT OR REPLACE INTO user_memory (user_id, goal, diet, weight, fitness_level, health_conditions, lifestyle)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    """, (user_id, goal, diet, weight, fitness_level, health_conditions, lifestyle))
     conn.commit()
 
-def get_user_memory():
-
-    cursor.execute("SELECT goal, diet, weight, fitness_level FROM user_memory ORDER BY id DESC LIMIT 1")
-    result = cursor.fetchone()
-
-    return result
+def get_user_memory(user_id):
+    cursor.execute("""
+        SELECT goal, diet, weight, fitness_level, health_conditions, lifestyle
+        FROM user_memory
+        WHERE user_id = ?
+    """, (user_id,))
+    return cursor.fetchone()
